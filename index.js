@@ -54,8 +54,12 @@ module.exports.interceptors = {
   dns: require('./lib/interceptor/dns'),
   cache: require('./lib/interceptor/cache'),
   decompress: require('./lib/interceptor/decompress'),
-  deduplicate: require('./lib/interceptor/deduplicate')
+  deduplicate: require('./lib/interceptor/deduplicate'),
+  replayableBody: require('./lib/interceptor/replayable-body'),
+  tracing: require('./lib/interceptor/tracing')
 }
+
+module.exports.createDownstreamClient = require('./lib/interceptor/downstream-client').createDownstreamClient
 
 module.exports.cacheStores = {
   MemoryCacheStore: require('./lib/cache/memory-cache-store')
